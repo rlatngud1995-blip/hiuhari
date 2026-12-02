@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { areaCopy } from "../../../../lib/areacopy";
 
 const SITE = "https://www.hiuhair.com";
 const BRAND = "하이유헤어 청당점";
@@ -415,8 +416,9 @@ export async function generateMetadata({
 
   if (!regionName || !item) return {};
 
-  const title = `${regionName} ${item.name} | 하이유헤어 청당점 이해린 디자이너`;
-  const description = `${regionName} ${item.name} 상담 안내. ${item.description} 실제 매장은 천안 청당동 하이유헤어 청당점입니다.`;
+  const ac = areaCopy(region, regionName, service, item.name, item.description);
+  const title = ac.title;
+  const description = ac.description;
   const url = `${SITE}/area/${region}/${service}`;
 
   return {
@@ -839,6 +841,21 @@ export default async function AreaServicePage({
           </p>
         </div>
       </section>
+
+      {(() => {
+        const ac = areaCopy(region, regionName, service, item.name, item.description);
+        return (
+          <section style={{ maxWidth: 1100, margin: "0 auto", padding: "48px 20px" }} aria-label={ac.heading}>
+            <h2 style={{ fontSize: 24, margin: "0 0 14px", letterSpacing: -0.5 }}>{ac.heading}</h2>
+            {ac.paras.map((t) => (
+              <p key={t} style={{ lineHeight: 1.9, color: "#56606b", margin: "0 0 10px" }}>
+                {t}
+              </p>
+            ))}
+            <p style={{ lineHeight: 1.9, color: "#56606b", margin: 0 }}>매장 주소: 충남 천안시 동남구 청수4로 16, 2층 201호 (예약제)</p>
+          </section>
+        );
+      })()}
 
       <section className="hiu-contact">
         <div className="hiu-container">
