@@ -1,74 +1,23 @@
-
 import type { MetadataRoute } from "next";
+import { REGIONS } from "../lib/area-regions";
+import { TOPICS } from "../lib/area-topics";
+import { SITE, UPDATED } from "../lib/site";
 
-const SITE = "https://www.hiuhair.com";
-
-const HAIR_SERVICES = [
-  "layered-cut",
-  "build-perm",
-  "wave-perm",
-  "color",
-  "wedding-color",
-];
-
-const REGIONS = [
-  "cheonan",
-  "cheongdang",
-  "sinbang",
-  "ssangyong",
-  "buldang",
-  "dujeong",
-];
-
-const AREA_SERVICES = [
-  "womens-hair",
-  "womens-cut",
-  "layered-cut",
-  "build-perm",
-  "wave-perm",
-  "color",
-  "wedding-color",
-];
+const HAIR = ["layered-cut", "build-perm", "wave-perm", "color", "wedding-color"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const mainPages: MetadataRoute.Sitemap = [
-    {
-      url: SITE,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${SITE}/reservation`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE}/hair`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE}/area`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
+  const item = (path: string, priority: number) => ({
+    url: SITE + path, lastModified: UPDATED, changeFrequency: "monthly" as const, priority,
+  });
+  return [
+    item("", 1),
+    item("/hair", 0.9),
+    ...HAIR.map((s) => item(`/hair/${s}`, 0.9)),
+    item("/designer", 0.8),
+    item("/reviews", 0.7),
+    item("/reservation", 0.7),
+    item("/area", 0.7),
+    ...Object.keys(REGIONS).map((r) => item(`/area/${r}`, 0.7)),
+    ...Object.entries(TOPICS).flatMap(([r, t]) => Object.keys(t).map((s) => item(`/area/${r}/${s}`, 0.6))),
   ];
-
-  const hairPages: MetadataRoute.Sitemap =
-    HAIR_SERVICES.map(service => ({
-      url: `${SITE}/hair/${service}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    }));
-
-  const areaPages: MetadataRoute.Sitemap =
-    REGIONS.flatMap(region =>
-      AREA_SERVICES.map(service => ({
-        url: `${SITE}/area/${region}/${service}`,
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-      }))
-    );
-
-  return [...mainPages, ...hairPages, ...areaPages];
 }

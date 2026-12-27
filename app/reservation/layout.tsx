@@ -5,7 +5,7 @@ import type { Metadata } from "next";
    하이유헤어 청당점 기본 정보
 ===================================== */
 
-const SITE_URL = "https://hiuhair.com";
+const SITE_URL = "https://www.hiuhair.com";
 
 const RESERVATION_URL =
   `${SITE_URL}/reservation`;
@@ -16,10 +16,10 @@ const FAVICON =
 const PROFILE_IMAGE = "/IMG_1443.jpeg";
 
 const TITLE =
-  "이해린 디자이너 예약 | 하이유헤어 청당점";
+  "하이유헤어 청당점 예약 | 날짜·시술 골라 문자로 신청";
 
 const DESCRIPTION =
-  "천안 청당동 하이유헤어 청당점 이해린 디자이너 예약 안내. 여성 커트, 레이어드컷, 빌드펌, 물결펌, C컬, 브라운 염색, 블루염색, 붙임머리 상담 및 문자 예약 신청.";
+  "이름, 희망 시술, 날짜와 시간을 고르면 예약 문자가 자동으로 작성됩니다. 디자이너가 확인 답장을 드리면 예약이 확정됩니다.";
 
 /* =====================================
    예약 페이지 SEO 메타데이터
@@ -45,7 +45,6 @@ export const metadata: Metadata = {
     "천안 빌드펌",
     "천안 물결펌",
     "천안 염색",
-    "천안 붙임머리",
   ],
 
   alternates: {

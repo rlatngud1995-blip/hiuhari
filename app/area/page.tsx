@@ -1,265 +1,82 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import SiteHeader from "../components/SiteHeader";
+import { REGIONS } from "../../lib/area-regions";
+import { TOPICS } from "../../lib/area-topics";
+import { ADDRESS, BRAND, SERVICE_INFO, SITE, crumbSchema, jsonLd, salonSchema, type ServiceSlug } from "../../lib/site";
+import "./area.css";
 
-const SITE = "https://www.hiuhair.com";
-
-const regions = [
-  { slug: "cheonan", name: "천안" },
-  { slug: "cheongdang", name: "청당동" },
-  { slug: "sinbang", name: "신방동" },
-  { slug: "ssangyong", name: "쌍용동" },
-  { slug: "buldang", name: "불당동" },
-  { slug: "dujeong", name: "두정동" },
-];
-
-const services = [
-  { slug: "womens-hair", name: "여자머리 전문" },
-  { slug: "womens-cut", name: "여성 커트" },
-  { slug: "layered-cut", name: "레이어드컷" },
-  { slug: "build-perm", name: "빌드펌" },
-  { slug: "wave-perm", name: "물결펌" },
-  { slug: "color", name: "여성 염색" },
-  { slug: "wedding-color", name: "웨딩염색" },
-];
+const TITLE = "천안·아산 지역별 헤어 안내 | 동네마다 다른 머리 고민 답변";
+const DESC =
+  "청당동, 신방동, 쌍용동, 불당동, 두정동부터 아산 배방·탕정까지. 지역 페이지마다 다른 주제로 커트, 펌, 염색 고민에 답합니다.";
 
 export const metadata: Metadata = {
-  title: {
-    absolute:
-      "천안 여자머리 전문·레이어드컷·염색·웨딩염색 | 하이유헤어",
-  },
-  description:
-    "천안 청당동 하이유헤어 이해린 디자이너의 여성 헤어스타일 안내. 레이어드컷, 빌드펌, 물결펌, 여성 염색, 웨딩염색 정보와 지역별 방문 안내를 확인하세요.",
-  alternates: {
-    canonical: `${SITE}/area`,
-  },
-  openGraph: {
-    title:
-      "천안 여성 헤어스타일·웨딩염색 안내 | 하이유헤어",
-    description:
-      "천안 청당동 이해린 디자이너의 여자머리, 레이어드컷, 펌, 여성 염색, 웨딩염색 시술 및 방문 안내.",
-    url: `${SITE}/area`,
-  },
+  title: { absolute: TITLE },
+  description: DESC,
+  alternates: { canonical: `${SITE}/area` },
+  openGraph: { title: TITLE, description: DESC, url: `${SITE}/area`, siteName: BRAND, type: "website", locale: "ko_KR", images: ["/IMG_1444.jpeg"] },
 };
 
-export default function AreaPage() {
+const GROUPS = ["천안 전체", "동남구", "서북구", "아산"] as const;
+
+export default function AreaIndex() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      salonSchema,
+      crumbSchema([["홈", ""], ["지역 안내", "/area"]]),
+      {
+        "@type": "ItemList",
+        itemListElement: Object.entries(REGIONS).map(([slug, r], i) => ({
+          "@type": "ListItem", position: i + 1, name: r.h, url: `${SITE}/area/${slug}`,
+        })),
+      },
+    ],
+  };
   return (
-    <main className="area-index">
-      <style>{`
-        .area-index {
-          --blue:#193b71;
-          --cream:#f7f5f1;
-          color:#252a32;
-          background:white;
-          min-height:100vh;
-        }
-
-        .area-index * {
-          box-sizing:border-box;
-        }
-
-        .area-index a {
-          text-decoration:none;
-        }
-
-        .area-index-inner {
-          width:min(980px,calc(100% - 36px));
-          margin:0 auto;
-        }
-
-        .area-index-header {
-          padding:24px 0;
-          border-bottom:1px solid #ece8e2;
-        }
-
-        .area-index-logo {
-          color:var(--blue);
-          font:27px Georgia,serif;
-          letter-spacing:2px;
-        }
-
-        .area-index-hero {
-          text-align:center;
-          padding:75px 20px;
-          background:var(--cream);
-        }
-
-        .area-index-hero span {
-          color:var(--blue);
-          font-size:11px;
-          font-weight:700;
-          letter-spacing:2px;
-        }
-
-        .area-index-hero h1 {
-          font-size:clamp(29px,5vw,46px);
-          font-weight:500;
-          line-height:1.5;
-          margin:20px 0;
-        }
-
-        .area-index-hero p {
-          color:#777d85;
-          font-size:13px;
-          line-height:2;
-        }
-
-        .area-index-section {
-          padding:65px 0;
-        }
-
-        .area-index-section h2 {
-          font-size:29px;
-          font-weight:500;
-          margin:0 0 12px;
-        }
-
-        .area-index-section p {
-          color:#737981;
-          font-size:13px;
-          line-height:1.9;
-          margin-bottom:30px;
-        }
-
-        .area-index-group {
-          border:1px solid #e9e5df;
-          margin-bottom:17px;
-          padding:25px;
-          border-radius:4px;
-        }
-
-        .area-index-group h3 {
-          font-size:21px;
-          color:var(--blue);
-          margin:0 0 9px;
-        }
-
-        .area-index-links {
-          display:grid;
-          grid-template-columns:
-            repeat(3,minmax(0,1fr));
-          gap:10px;
-          margin-top:17px;
-        }
-
-        .area-index-links a {
-          background:var(--cream);
-          color:var(--blue);
-          padding:16px 13px;
-          font-size:12px;
-          font-weight:700;
-          line-height:1.7;
-          border-radius:3px;
-        }
-
-        .area-index-links a:hover {
-          background:#e9edf3;
-        }
-
-        .area-index-footer {
-          text-align:center;
-          background:var(--blue);
-          color:white;
-          padding:55px 18px;
-        }
-
-        .area-index-footer p {
-          color:#e0e7f1;
-          font-size:13px;
-          line-height:2;
-        }
-
-        .area-index-footer a {
-          display:inline-block;
-          padding:14px 24px;
-          background:white;
-          color:var(--blue);
-          font-size:12px;
-          font-weight:700;
-        }
-
-        @media(max-width:650px) {
-          .area-index-links {
-            grid-template-columns:
-              repeat(2,minmax(0,1fr));
-          }
-
-          .area-index-group {
-            padding:20px 15px;
-          }
-        }
-      `}</style>
-
-      <header className="area-index-header">
-        <div className="area-index-inner">
-          <Link href="/" className="area-index-logo">
-            HI U HAIR
-          </Link>
-        </div>
-      </header>
-
-      <section className="area-index-hero">
-        <span>DESIGNER HAERIN LEE</span>
-
-        <h1>
-          천안 여자머리 스타일
-          <br />
-          지역별 시술 안내
-        </h1>
-
-        <p>
-          하이유헤어 청당점 이해린 디자이너
-          <br />
-          레이어드컷 · 펌 · 염색 · 웨딩염색
+    <div className="ar">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
+      <SiteHeader />
+      <main className="ar-w">
+        <nav className="ar-crumb" aria-label="현재 위치">
+          <Link href="/">홈</Link>
+          <span aria-current="page">지역 안내</span>
+        </nav>
+        <h1>천안·아산 지역별 헤어 안내</h1>
+        <p className="ar-answer">
+          천안과 아산 {Object.keys(REGIONS).length}개 지역 페이지에 서로 다른 헤어 주제를 담았습니다.
+          매장은 {ADDRESS} 한 곳이며, 다른 동네에 지점이 있는 것은 아닙니다.
         </p>
-      </section>
-
-      <section className="area-index-section">
-        <div className="area-index-inner">
-          <h2>지역별 헤어스타일 보기</h2>
-
-          <p>
-            아래 지역은 방문을 고려하는 고객을 위한
-            검색·시술 안내 구분입니다.
-            실제 매장은 천안 청당점 한 곳입니다.
-          </p>
-
-          {regions.map((region) => (
-            <section
-              key={region.slug}
-              className="area-index-group"
-            >
-              <h3>{region.name} 여자머리</h3>
-
-              <div className="area-index-links">
-                {services.map((service) => (
-                  <Link
-                    key={service.slug}
-                    href={`/area/${region.slug}/${service.slug}`}
-                  >
-                    {region.name} {service.name} →
-                  </Link>
+        <div className="ar-more">
+          {GROUPS.map((g) => (
+            <section key={g}>
+              <h2>{g}</h2>
+              <ul className="ar-links">
+                {Object.entries(REGIONS).filter(([, r]) => r.group === g).map(([slug, r]) => (
+                  <li key={slug}><Link href={`/area/${slug}`}><strong>{r.name}</strong><br />{r.h}</Link></li>
                 ))}
-              </div>
+              </ul>
+            </section>
+          ))}
+          {(Object.keys(SERVICE_INFO) as ServiceSlug[]).map((s) => (
+            <section key={s}>
+              <h2>{SERVICE_INFO[s].name} 글 모음</h2>
+              <ul className="ar-links">
+                {Object.entries(TOPICS).map(([slug, t]) => (
+                  <li key={slug}><Link href={`/area/${slug}/${s}`}>{t[s].h}</Link></li>
+                ))}
+              </ul>
             </section>
           ))}
         </div>
-      </section>
-
-      <footer className="area-index-footer">
-        <h2>하이유헤어 청당점</h2>
-
-        <p>
-          이해린 디자이너
-          <br />
-          충남 천안시 동남구 청수4로 16,
-          2층 201호
-        </p>
-
-        <Link href="/hair">
-          실제 헤어 포트폴리오 보기 →
-        </Link>
+      </main>
+      <footer className="ar-foot">
+        {BRAND}
+        <br />
+        <Link href="/">홈</Link>
+        <Link href="/hair">시술 메뉴</Link>
+        <Link href="/reservation">예약 안내</Link>
       </footer>
-    </main>
+    </div>
   );
 }

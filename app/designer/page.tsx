@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "../components/SiteHeader";
+import { crumbSchema, designerSchema, jsonLd, salonSchema } from "../../lib/site";
 
 const BOOKING =
   "https://m.booking.naver.com/booking/13/bizes/728358/items/7484787?area=pll&lang=ko&theme=place";
@@ -34,9 +35,9 @@ const awards = [
 ];
 
 export const metadata: Metadata = {
-  title: "이해린 디자이너 소개 | 하이유헤어 청당점",
+  title: { absolute: "이해린 디자이너 | 퍼스널컬러 자격·전국미용대회 수상 이력" },
   description:
-    "천안 청당동 하이유헤어 이해린 디자이너의 프로필, 학력, 미용 자격증 및 수상 경력을 확인하세요.",
+    "뷰티케어학 전공, 헤어·메이크업 국가자격, 퍼스널컬러 컨설턴트. 하이유헤어 청당점 이해린 디자이너의 자격과 펌·염색 부문 수상 내역입니다.",
   alternates: {
     canonical: "https://www.hiuhair.com/designer",
   },
@@ -212,6 +213,18 @@ export default function DesignerPage() {
           .dd-credentials{padding:55px 0}
         }
       `}</style>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@graph": [
+            designerSchema,
+            salonSchema,
+            crumbSchema([["홈", ""], ["디자이너 소개", "/designer"]]),
+          ],
+        })}
+      />
 
       <SiteHeader />
 

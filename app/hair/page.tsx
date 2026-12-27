@@ -46,10 +46,10 @@ const categories = [
 export const metadata: Metadata = {
   title: {
     absolute:
-      "천안 여자머리·웨딩염색·레이어드컷 | 하이유헤어 청당점",
+      "하이유헤어 시술 메뉴 | 커트·펌·염색 5가지 스타일 사진",
   },
   description:
-    "하이유헤어 청당점 이해린 디자이너의 여성 헤어스타일 안내. 레이어드컷, 빌드펌, 물결펌, 염색, 웨딩염색을 만나보세요.",
+    "레이어드컷, 빌드펌, 물결펌, 여자 염색, 웨딩염색. 메뉴별 스타일 사진을 비교하고 나에게 맞는 시술을 골라 보세요.",
   alternates: {
     canonical: `${SITE}/hair`,
   },
@@ -170,7 +170,7 @@ export default function HairPage() {
         <span className="hl-eyebrow">
           HAIR DESIGN COLLECTION
         </span>
-        <h1>Hair Services</h1>
+        <h1>여성 헤어 시술 메뉴</h1>
         <p>
           하이유헤어 청당점 이해린 디자이너
           <br />

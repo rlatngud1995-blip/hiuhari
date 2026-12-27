@@ -18,9 +18,9 @@ const feedback = [
 ];
 
 export const metadata: Metadata = {
-  title: "고객 리뷰 | 하이유헤어 청당점 이해린",
+  title: { absolute: "하이유헤어 청당점 후기 | 네이버 예약자 리뷰 모아 보기" },
   description:
-    "하이유헤어 청당점 이해린 디자이너의 네이버 예약 고객 평가와 실제 방문 리뷰를 확인해 보세요.",
+    "예약하고 방문한 분들이 고른 좋은 점과 네이버 리뷰 원문 링크. 원하는 스타일로 잘해줘요, 친절해요 등 항목별 선택 수를 볼 수 있습니다.",
   alternates: {
     canonical: "https://www.hiuhair.com/reviews",
   },
@@ -62,7 +62,9 @@ export default function ReviewsPage() {
           color:var(--navy);
         }
         .rr-hero h1{
-          font:clamp(39px,5vw,58px) Georgia,serif;
+          font-size:clamp(28px,5vw,46px);
+          font-weight:500;
+          line-height:1.4;
           margin:19px 0;
         }
         .rr-hero p{
@@ -207,7 +209,7 @@ export default function ReviewsPage() {
             HI U HAIR · CLIENT FEEDBACK
           </span>
 
-          <h1>Client Reviews</h1>
+          <h1>하이유헤어 청당점 고객 리뷰</h1>
           <p>
             네이버 예약 고객들이 선택한 좋은 점과
             <br />

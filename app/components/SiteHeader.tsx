@@ -15,7 +15,7 @@ const menu = [
     href: "/designer",
   },
   {
-    name: "서비스별 페이지 안내",
+    name: "시술 메뉴",
     en: "HAIR SERVICES",
     href: "/hair",
   },
@@ -23,6 +23,11 @@ const menu = [
     name: "고객 리뷰",
     en: "CLIENT REVIEWS",
     href: "/reviews",
+  },
+  {
+    name: "지역별 안내",
+    en: "AREA GUIDE",
+    href: "/area",
   },
 ];
 
@@ -98,7 +103,7 @@ export default function SiteHeader() {
 
         .hiu-global-book {
           background:#193b71;
-          color:white;
+          color:white!important;
           text-decoration:none;
           padding:14px 19px;
           font-size:12px;
@@ -241,7 +246,7 @@ export default function SiteHeader() {
           justify-content:space-between;
           padding:18px 20px;
           background:#193b71;
-          color:white;
+          color:white!important;
           text-decoration:none;
           font-size:13px;
           font-weight:700;

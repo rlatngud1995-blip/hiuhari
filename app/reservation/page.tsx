@@ -110,8 +110,8 @@ export default function ReservationPage() {
       <main>
         <section className="reserve-title">
           <p>PRIVATE HAIR DESIGN SERVICE</p>
-          <h1>Reservation</h1>
-          <span>이해린 디자이너 · 예약 신청</span>
+          <h1>예약 신청</h1>
+          <span>하이유헤어 청당점 · 이해린 디자이너</span>
         </section>
 
         <div className="reserve-layout">

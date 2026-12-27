@@ -7,6 +7,8 @@ import {
   permanentRedirect,
 } from "next/navigation";
 
+import { SALON_ID, salonSchema } from "../../../lib/site";
+
 const SITE = "https://www.hiuhair.com";
 const PHONE = "01023277653";
 const PHONE_VIEW = "010-2327-7653";
@@ -21,6 +23,7 @@ type Service = {
   name: string;
   english: string;
   title: string;
+  tag: string;
   intro: string;
   description: string;
   photos: { src: string; alt: string }[];
@@ -37,11 +40,12 @@ const services: Record<string, Service> = {
   "layered-cut": {
     name: "레이어드컷",
     english: "LAYERED CUT",
-    title: "천안 청당동 레이어드컷",
+    title: "천안 레이어드컷",
+    tag: "얼굴 라인부터 잡는 하이유헤어",
     intro:
       "가벼운 움직임과 자연스러운 볼륨을 더하는 레이어드컷.",
     description:
-      "천안 하이유헤어 청당점 이해린 디자이너의 여성 레이어드컷 안내. 얼굴형과 모발 길이에 어울리는 디자인을 상담합니다.",
+      "하이레이어드와 C컬을 더한 레이어드컷 사진을 보고, 얼굴 주변 라인과 층 높이를 어떻게 정하는지 상담 순서를 확인하세요.",
     photos: [
       { src: "/IMG_1427.jpeg", alt: "하이레이어드컷 C컬" },
       { src: "/IMG_1444.jpeg", alt: "레이어드 빌드펌" },
@@ -103,11 +107,12 @@ const services: Record<string, Service> = {
   "build-perm": {
     name: "빌드펌",
     english: "BUILD PERM",
-    title: "천안 청당동 빌드펌",
+    title: "청당동 빌드펌",
+    tag: "볼륨 위치로 고르는 컬 디자인",
     intro:
       "부드러운 컬과 자연스러운 볼륨을 표현하는 빌드펌.",
     description:
-      "천안 하이유헤어 청당점 이해린 디자이너의 빌드펌 안내. 자연스러운 볼륨과 레이어드 빌드펌 스타일을 만나보세요.",
+      "매트브라운 빌드펌과 레이어드 빌드펌 사진. 볼륨이 생기는 위치와 컬 크기, 염색모 가능 여부까지 안내합니다.",
     photos: [
       { src: "/IMG_1424.jpeg", alt: "빌드펌 매트브라운" },
       { src: "/IMG_1444.jpeg", alt: "레이어드 빌드펌" },
@@ -169,11 +174,12 @@ const services: Record<string, Service> = {
   "wave-perm": {
     name: "물결펌",
     english: "WAVE PERM",
-    title: "천안 청당동 물결펌",
+    title: "천안 물결펌",
+    tag: "밀크브라운 웨이브 사진과 관리법",
     intro:
       "부드럽게 흐르는 웨이브로 표현하는 물결펌.",
     description:
-      "천안 하이유헤어 청당점 이해린 디자이너의 여성 물결펌. 흐르는 듯한 웨이브와 자연스러운 컬 스타일을 소개합니다.",
+      "밀크브라운 물결펌 스타일 사진과 함께 웨이브 간격, 시작 높이, 말리는 법을 설명합니다. 중간 길이도 상담할 수 있습니다.",
     photos: [
       { src: "/IMG_1423.jpeg", alt: "물결펌 밀크브라운" },
       { src: "/IMG_1424.jpeg", alt: "빌드펌 매트브라운" },
@@ -235,11 +241,12 @@ const services: Record<string, Service> = {
   color: {
     name: "여자 염색",
     english: "HAIR COLOR",
-    title: "천안 청당동 여자 염색",
+    title: "청당동 여자 염색",
+    tag: "레드·블루·핑크·브라운 색상 비교",
     intro:
       "나만의 분위기를 색감으로 표현하는 헤어 컬러.",
     description:
-      "천안 하이유헤어 청당점 이해린 디자이너의 여자 염색. 베이지브라운, 루비레드, 블루, 베이비핑크 등 다양한 컬러를 소개합니다.",
+      "베이지브라운, 루비레드, 블루, 베이비핑크 네 가지 색을 사진으로 비교해 보세요. 탈색 여부와 색 유지도 함께 다룹니다.",
     photos: [
       { src: "/IMG_1433.jpeg", alt: "루비레드 염색" },
       { src: "/IMG_1445.jpeg", alt: "블루 염색" },
@@ -303,11 +310,12 @@ const services: Record<string, Service> = {
   "wedding-color": {
     name: "웨딩염색",
     english: "WEDDING HAIR COLOR",
-    title: "천안 청당동 웨딩염색",
+    title: "천안 웨딩염색",
+    tag: "신부 헤어 컬러 사전 상담",
     intro:
       "특별한 날의 분위기를 더욱 아름답게 완성하는 웨딩 헤어 컬러.",
     description:
-      "천안 하이유헤어 청당점 이해린 디자이너의 웨딩염색 상담. 웨딩촬영과 결혼식 전 피부톤과 웨딩 분위기에 어울리는 컬러를 안내합니다.",
+      "스튜디오 촬영과 본식 날짜를 기준으로 신부에게 맞는 브라운 톤과 시술 시점을 상담합니다. 준비물과 진행 순서 안내.",
     photos: [
       {
         src: "/IMG_1475.jpeg",
@@ -418,7 +426,7 @@ export async function generateMetadata({
 
   const url = `${SITE}/hair/${service}`;
   const title =
-    `${item.title} | 하이유헤어 이해린 디자이너`;
+    `${item.title} | ${item.tag}`;
 
   return {
     title: { absolute: title },
@@ -462,6 +470,17 @@ export default async function HairServicePage({
   );
 
   const schemas = [
+    { "@context": "https://schema.org", ...salonSchema },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: item.name,
+      description: item.description,
+      url: `${SITE}/hair/${service}`,
+      image: item.photos.map((p) => SITE + p.src),
+      areaServed: "충청남도 천안시",
+      provider: { "@id": SALON_ID },
+    },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
